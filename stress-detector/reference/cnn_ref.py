@@ -58,6 +58,6 @@ def forward(img_u8, w_conv, b_conv, shift, w_fc, b_fc):
 
 def expected_cycles() -> int:
     """Cycle count of cnn_core from the cycle after `start` is sampled to `done`."""
-    conv = C_OUT * P * P * (POOL * POOL) * (K * K + 1)   # K*K MACs + 1 activation step per window
-    fc = N_CLASSES * (N_FEAT + 1)                         # N_FEAT MACs + 1 store step per class
+    conv = C_OUT * P * P * (POOL * POOL) * (K * K + 4)   # K*K MACs + 3 pipeline drain + 1 activation step per window
+    fc = N_CLASSES * (N_FEAT + 4)                         # N_FEAT MACs + 3 drain + 1 store step per class
     return conv + fc + 1                                  # + 1 argmax / finish step

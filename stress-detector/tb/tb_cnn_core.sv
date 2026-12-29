@@ -1,5 +1,6 @@
-// Runs every test image through cnn_core and checks the class and cycle count
-// against golden/gen_vectors.py.
+// Runs every test image through cnn_core and checks the class, both 32-bit
+// logits and the cycle count
+// against reference/gen_vectors.py.
 `include "config.svh"
 `timescale 1ns/1ps
 module tb_cnn_core;
@@ -10,6 +11,7 @@ module tb_cnn_core;
     logic [7:0] img_data, class_out;
     logic [7:0] images[N*N_PIX];
     logic [7:0] expected[N];
+    logic signed [31:0] exp_logits[N*`N_CLASSES];
     int errors = 0, cycles;
     time t_start;
 
@@ -22,6 +24,7 @@ module tb_cnn_core;
     initial begin
         $readmemh("vectors/images.hex", images);
         $readmemh("vectors/expected_class.hex", expected);
+        $readmemh("vectors/expected_logits.hex", exp_logits);
         repeat (2) @(posedge clk);
         rst <= 0;
         for (int t = 0; t < N; t++) begin
@@ -40,9 +43,15 @@ module tb_cnn_core;
                          t, class_out, expected[t], cycles, `EXPECTED_CYCLES);
                 errors++;
             end
+            for (int n = 0; n < `N_CLASSES; n++)
+                if (dut.logits[n] !== exp_logits[t*`N_CLASSES + n]) begin
+                    $display("MISMATCH image %0d logit %0d: %0d (expected %0d)",
+                             t, n, dut.logits[n], exp_logits[t*`N_CLASSES + n]);
+                    errors++;
+                end
         end
         if (errors == 0)
-            $display("PASS tb_cnn_core: %0d images, %0d cycles each", N, `EXPECTED_CYCLES);
+            $display("PASS tb_cnn_core: %0d images, classes and logits exact, %0d cycles each", N, `EXPECTED_CYCLES);
         else $display("FAIL tb_cnn_core: %0d errors", errors);
         $finish;
     end

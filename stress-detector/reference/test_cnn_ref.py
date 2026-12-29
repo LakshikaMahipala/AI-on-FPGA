@@ -1,4 +1,4 @@
-"""Checks the integer golden model against a plain float computation."""
+"""Checks the integer reference model against a plain float computation."""
 import numpy as np
 
 from cnn_ref import N_FEAT, P, conv_relu_requant, forward, maxpool, pixel_to_int8

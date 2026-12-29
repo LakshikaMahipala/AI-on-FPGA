@@ -1,4 +1,4 @@
-"""Network and file sizes shared by the golden model, the vector generator and
+"""Network and file sizes shared by the reference model, the vector generator and
 (via the generated vectors/config.svh) the RTL testbenches."""
 IMG = 48          # input image is IMG x IMG grayscale
 K = 3             # conv kernel size

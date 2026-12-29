@@ -1,5 +1,5 @@
 // End-to-end test: send images over the UART pin, decode the reply byte,
-// compare with the golden prediction. A fast baud rate keeps simulation short.
+// compare with the reference prediction. A fast baud rate keeps simulation short.
 `include "config.svh"
 `timescale 1ns/1ps
 module tb_stress_top;
