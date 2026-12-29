@@ -2,7 +2,7 @@ name: CI
 on: [push, pull_request]
 jobs:
   stress-detector:
-    name: Stress detector — golden model + RTL simulation
+    name: Stress detector — reference model + RTL simulation
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -2,3 +2,5 @@ build/
 vectors/
 data/
 *.pth
+__pycache__/
+.pytest_cache/

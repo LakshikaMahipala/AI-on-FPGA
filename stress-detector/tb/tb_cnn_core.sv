@@ -1,6 +1,6 @@
 // Runs every test image through cnn_core and checks the class, both 32-bit
 // logits and the cycle count
-// against golden/gen_vectors.py.
+// against reference/gen_vectors.py.
 `include "config.svh"
 `timescale 1ns/1ps
 module tb_cnn_core;

@@ -1,7 +1,7 @@
 """Send an image to the FPGA over a serial port and print the prediction.
 
     pip install pyserial pillow
-    python host/send_image.py --port COM5 face.jpg        # Linux: /dev/ttyUSB0
+    python host/send_image.py --port COM5 face.jpg        # Linux: /dev/ttyUSB0, macOS: /dev/cu.usbserial-*
 """
 import argparse
 

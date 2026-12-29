@@ -27,7 +27,7 @@ import torch.nn as nn
 from torch.utils.data import DataLoader, Dataset, random_split
 from torchvision import datasets, transforms
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "golden"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "reference"))
 from cnn_ref import forward  # noqa: E402  (bit-exact integer model)
 
 STRESSED = {"angry", "disgust", "fear", "sad"}

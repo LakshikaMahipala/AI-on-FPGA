@@ -1,4 +1,4 @@
-# make test  -> golden-model unit tests (pytest)
+# make test  -> reference-model unit tests (pytest)
 # make sim   -> generate vectors, simulate core + full UART system (Icarus Verilog >= 11)
 # WEIGHTS=model/exported_weights.npz make sim   -> verify with trained weights
 # make pnr   -> synthesize, place, route and time on a Lattice ECP5-25F (OSS CAD Suite)
@@ -14,10 +14,10 @@ RTL = rtl/uart_rx.sv rtl/uart_tx.sv rtl/cnn_core.sv rtl/stress_top.sv
 all: test sim
 
 test:
-	cd golden && $(PYTHON) -m pytest -q
+	cd reference && $(PYTHON) -m pytest -q
 
 vectors:
-	cd golden && $(PYTHON) gen_vectors.py --out ../vectors $(if $(WEIGHTS),--weights ../$(WEIGHTS))
+	cd reference && $(PYTHON) gen_vectors.py --out ../vectors $(if $(WEIGHTS),--weights ../$(WEIGHTS))
 
 sim: vectors
 	@mkdir -p build

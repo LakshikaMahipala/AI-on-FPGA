@@ -1,7 +1,7 @@
 // Stress-detector CNN inference core: conv3x3 -> ReLU/requant -> maxpool2x2 -> FC -> argmax.
 //
 // One multiply-accumulate per clock cycle (a single DSP slice), fully
-// sequential. Bit-exact with golden/cnn_ref.py.
+// sequential. Bit-exact with reference/cnn_ref.py.
 //
 // Usage:
 //   1. Write the IMG*IMG grayscale pixels (uint8, row-major) through img_we/img_addr/img_data.
